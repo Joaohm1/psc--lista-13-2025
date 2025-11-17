@@ -1,0 +1,42 @@
+package Aplicacao;
+
+public class TesteHeranca {
+
+	public static void main(String[] args) {
+		System.out.println("=========================================");
+        System.out.println("        Demonstração de Herança");
+        System.out.println("=========================================");
+        
+        // 1. Cria uma instância de Pessoa
+        System.out.println("\n\n** Instância de Pessoa **");
+        Pessoa p = new Pessoa("Maria Souza", "111.222.333-44", 30);
+        p.exibirDadosBasicos();
+        
+        // 2. Cria uma instância de Funcionario
+        System.out.println("\n\n** Instância de Funcionario **");
+        Funcionario f = new Funcionario("João Oliveira", "555.666.777-88", 25, 3500.00, "Analista Junior");
+        
+        // Chamada do método herdado (exibirDadosBasicos de Pessoa)
+        f.exibirDadosBasicos(); 
+        // Chamada do método próprio
+        double salarioAnualF = f.calcularSalarioAnual();
+        System.out.printf("Salário Anual: R$", salarioAnualF);
+
+
+        // 3. Cria uma instância de Gerente
+        System.out.println("\n\n** Instância de Gerente **");
+        Gerente g = new Gerente("Carla Pereira", "999.888.777-66", 45, 12000.00, "Gerente de Projetos", "TI - Desenvolvimento");
+        
+        // 4. Chamada do método SOBRESCRITO (exibirDadosBasicos de Gerente)
+        g.exibirDadosBasicos();
+        
+        // 5. Chamada do método herdado de Funcionario
+        double salarioAnualG = g.calcularSalarioAnual();
+        System.out.printf("Salário Anual: R$", salarioAnualG);
+
+        System.out.println("\n=========================================");
+    }
+
+	}
+
+

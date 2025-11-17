@@ -1,0 +1,32 @@
+package Aplicacao;
+
+public class GerenteextendsFuncionario {
+
+	// Atributo adicional do Gerente (private)
+    private String departamento;
+
+    /**
+     * Construtor da classe Gerente.
+     * Usa super() para chamar o construtor da classe Funcionario (pai).
+     */
+    public Gerente(String nome, String cpf, int idade, double salario, String cargo, String departamento) {
+        // Chamada obrigatória ao construtor da superclasse (Funcionario)
+        // Passa nome, cpf, idade, salario e cargo para o construtor de Funcionario
+        super(nome, cpf, idade, salario, cargo); 
+        this.departamento = departamento;
+        System.out.println("-> Construtor Gerente chamado.");
+    }
+    
+    /**
+     * Sobrescrita do método da classe Pessoa/Funcionario.
+     */
+    @Override
+    public void exibirDadosBasicos() {
+        // 1. Chama o método do pai (Pessoa/Funcionario) para exibir os dados básicos
+        super.exibirDadosBasicos(); 
+
+        // 2. Imprime os dados específicos do Gerente (e o cargo, para contexto)
+        System.out.println("Cargo: Gerente"); // Já tem no Funcionario, mas é bom especificar
+        System.out.println("Departamento: " + departamento);
+    }
+    

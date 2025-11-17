@@ -1,0 +1,35 @@
+package Aplicacao;
+
+public class FuncionarioextendsPessoa {
+	// Atributos adicionais do Funcionario (private)
+    private double salario;
+    private String cargo;
+
+    /**
+     * Construtor da classe Funcionario.
+     * Usa super() para chamar o construtor da classe Pessoa (pai).
+     */
+    public Funcionario(String nome, String cpf, int idade, double salario, String cargo) {
+        // Chamada obrigatória ao construtor da superclasse (Pessoa)
+        super(nome, cpf, idade); 
+        this.salario = salario;
+        this.cargo = cargo;
+        System.out.println("-> Construtor Funcionario chamado.");
+    }
+
+    /**
+     * Calcula e retorna o salário anual.
+     * @return O salário anual (salario * 12).
+     */
+    public double calcularSalarioAnual() {
+        return this.salario * 12;
+    }
+
+    // Método auxiliar para exibir dados do funcionário (além dos básicos)
+    public void exibirDadosFuncionario() {
+        exibirDadosBasicos(); // Reutiliza o método do pai
+        System.out.println("Cargo: " + cargo);
+        System.out.printf("Salário Mensal: R$", salario);
+    }
+}
+
